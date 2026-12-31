@@ -1,0 +1,54 @@
+# 知华科技（上海如静知华信息科技有限公司） · https://www.zhuatech.cn/ · 商业授权微信 zhuatech / zhuatech2
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: zhuatech_vrdesk
+      MYSQL_USER: vrdesk
+      MYSQL_PASSWORD: ${DATABASE_PASSWORD:?run node scripts/init-env.js}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?required}
+    volumes:
+      - queue_db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -uvrdesk -D zhuatech_vrdesk -e 'SELECT 1' --protocol=TCP -h127.0.0.1 >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  engine:
+    build:
+      context: .
+      dockerfile: engine.Dockerfile
+    environment:
+      ENGINE_SECRET: ${ENGINE_SECRET:?required}
+    read_only: true
+  backend:
+    build: ./backend
+    depends_on:
+      mysql: {condition: service_healthy}
+      engine: {condition: service_healthy}
+    environment:
+      ENGINE_SECRET: ${ENGINE_SECRET:?required}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:?required}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?required}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8080/actuator/health | grep -q UP"]
+      interval: 5s
+      timeout: 4s
+      retries: 25
+      start_period: 15s
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    depends_on:
+      backend: {condition: service_healthy}
+    ports:
+      - "127.0.0.1:${WEB_PORT:-4334}:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/api/health | grep -q UP"]
+      interval: 5s
+      timeout: 4s
+      retries: 10
+volumes:
+  queue_db:

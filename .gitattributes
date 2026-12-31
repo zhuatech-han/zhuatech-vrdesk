@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.woff2 binary
+*.jpg binary
+*.png binary
+vendor/aliyun-wind.css -text -diff
+public/wind.css -text -diff

@@ -1,0 +1,16 @@
+node_modules/
+data/
+.DS_Store
+.env*
+review/
+backups/
+*.sqlite*
+!.env.example
+target/
+dist/
+*.sql.gz
+*.dump
+*.pem
+.env
+.qa/
+*.sql.sha256

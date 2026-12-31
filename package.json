@@ -1,0 +1,23 @@
+{
+  "name": "zhuatech-vrdesk",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "verify": "node --check engine.js && node build.js && npm test",
+    "test:enterprise": "node test/enterprise.js",
+    "setup": "node scripts/init-env.js",
+    "backup": "node scripts/database.js backup"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "description": "知华 VR 体验排队 · 项目预约、机位叫号、体验计时、清洁与检修",
+  "author": "上海如静知华信息科技有限公司",
+  "homepage": "https://www.zhuatech.cn/"
+}
