@@ -1,0 +1,425 @@
+/* 知华科技（上海如静知华信息科技有限公司） · https://www.zhuatech.cn/ · 商业授权微信 zhuatech / zhuatech2 */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    14px/1.55 Arial,
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  color: #20242a;
+  font-variant-numeric: tabular-nums;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 20px;
+  font-weight: 600;
+}
+h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+a,
+.link {
+  color: #0064c8;
+  text-decoration: none;
+}
+a:hover,
+.link:hover {
+  text-decoration: underline;
+}
+button,
+input,
+select,
+.button {
+  font: inherit;
+  min-width: 0;
+  color: inherit;
+  border: 1px solid #c7ccd3;
+  border-radius: 2px;
+  background: white;
+  min-height: 34px;
+  padding: 4px 12px;
+}
+button,
+.button {
+  cursor: pointer;
+  white-space: nowrap;
+}
+button:hover,
+.button:hover {
+  color: #0064c8;
+  border-color: #0064c8;
+  text-decoration: none;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.primary,
+.primary:hover {
+  color: white;
+  border-color: #0064c8;
+  background: #0064c8;
+}
+.primary:hover {
+  background: #004c9a;
+}
+:focus-visible {
+  outline: 2px solid #0064c8;
+  outline-offset: 1px;
+}
+.link {
+  border: none;
+  color: #0064c8;
+  padding: 0;
+  background: none;
+  min-height: 24px;
+}
+.link + .link {
+  margin-left: 12px;
+}
+header,
+.heading,
+.bar,
+.brand,
+.business {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header {
+  border-bottom: 1px solid #dedede;
+  height: 52px;
+  padding: 0 20px;
+  gap: 20px;
+  white-space: nowrap;
+}
+header span {
+  flex: 1;
+}
+header b,
+small {
+  font-weight: 400;
+  color: #505967;
+}
+.brand {
+  font-size: 18px;
+  font-weight: 600;
+  gap: 8px;
+}
+.brand img {
+  width: 26px;
+  border-radius: 3px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  min-height: calc(100vh - 52px);
+}
+nav {
+  background: #f7f8fa;
+  border-right: 1px solid #e5e5e5;
+}
+nav h2 {
+  padding: 16px 20px 12px;
+  font-size: 14px;
+}
+nav button,
+nav a {
+  display: block;
+  border: none;
+  padding: 0 20px;
+  text-align: left;
+  width: 100%;
+  line-height: 40px;
+  color: #333;
+  background: none;
+}
+nav .active {
+  box-shadow: inset 3px 0 #0064c8;
+  background: #e9f2fc;
+  color: #005ab6;
+  font-weight: bold;
+}
+main {
+  padding: 18px 24px;
+  min-width: 0;
+}
+.heading {
+  justify-content: space-between;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 14px;
+}
+.bar {
+  flex-wrap: wrap;
+  margin: 16px 0;
+  gap: 8px;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid #e1e5ea;
+  margin-bottom: 24px;
+  padding: 16px 0;
+}
+.metrics div {
+  padding: 0 24px;
+  border-left: 1px solid #e5e5e5;
+  color: #515862;
+}
+.metrics div:first-child {
+  border: 0;
+}
+strong {
+  display: block;
+  font-size: 30px;
+  color: #1c2838;
+  font-weight: 500;
+}
+.metrics div:nth-child(2) strong {
+  color: #0064c8;
+}
+.chart {
+  display: grid;
+  gap: 12px;
+  padding: 18px 0 24px;
+}
+.chart > div {
+  display: grid;
+  grid-template-columns: 120px 1fr 56px;
+  align-items: center;
+  gap: 16px;
+}
+.chart b {
+  text-align: right;
+  font-weight: 500;
+}
+.track {
+  background: #f2f5f8;
+  height: 14px;
+}
+.track div {
+  background: #106dc5;
+  height: 100%;
+}
+.scroll {
+  overflow: auto;
+  margin-top: 12px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  font-size: 13px;
+}
+th,
+td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid #e5e5e5;
+}
+th {
+  background: #f7f8fa;
+  color: #475262;
+  font-weight: 500;
+}
+th .link {
+  color: inherit;
+}
+.num :is(th, td):not(:first-child) {
+  text-align: right;
+}
+tbody tr:hover {
+  background: #f5faff;
+}
+.pager {
+  justify-content: flex-end;
+}
+.settings {
+  max-width: 920px;
+}
+.settings h2 {
+  margin: 22px 0 14px;
+}
+.grid,
+.business {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.business {
+  grid-template-columns: 1fr 2fr 130px;
+  align-items: end;
+}
+label {
+  display: block;
+}
+label input:not([type="checkbox"]),
+select {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+}
+input[type="checkbox"] {
+  min-height: 0;
+  accent-color: #0064c8;
+}
+dialog {
+  width: min(420px, 94vw);
+  max-height: 90dvh;
+  padding: 24px;
+  border: 1px solid #ccc;
+  color: inherit;
+}
+dialog::backdrop {
+  background: #08172c55;
+}
+dialog label,
+dialog p,
+fieldset {
+  margin-top: 12px;
+}
+fieldset {
+  border: 1px solid #e5e5e5;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+dialog .bar {
+  justify-content: flex-end;
+  margin-bottom: 0;
+}
+footer {
+  font-size: 12px;
+  margin-top: 36px;
+  color: #646d78;
+}
+[role="alert"],
+[role="status"] {
+  padding: 8px 0;
+  color: #0064c8;
+}
+[role="alert"] {
+  color: #b32020;
+}
+@media (max-width: 760px) {
+  header {
+    gap: 12px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  header small,
+  header b,
+  nav h2 {
+    display: none;
+  }
+  .brand {
+    font-size: 16px;
+  }
+  .layout {
+    display: block;
+  }
+  nav {
+    display: flex;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  nav button,
+  nav a {
+    padding: 0 14px;
+    width: auto;
+  }
+  nav .active {
+    box-shadow: inset 0 -2px #0064c8;
+  }
+  main {
+    padding: 14px 12px;
+  }
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 0;
+  }
+  .metrics div {
+    padding: 0 12px;
+    font-size: 12px;
+  }
+  strong {
+    font-size: 24px;
+  }
+  .chart > div {
+    grid-template-columns: 85px 1fr 36px;
+    gap: 8px;
+  }
+  .grid,
+  .business {
+    grid-template-columns: 1fr;
+  }
+  .bar input[type="date"] {
+    padding: 4px;
+    font-size: 13px;
+    width: 42%;
+  }
+  input,
+  select {
+    font-size: 16px;
+  }
+  button {
+    min-height: 40px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .track div {
+    transition: width 0.2s ease-out;
+  }
+}
+
+@media (max-width: 760px) {
+  nav button,
+  nav a {
+    flex: 0 0 auto;
+    min-width: max-content;
+  }
+  .scroll {
+    overscroll-behavior-x: contain;
+  }
+  th:first-child,
+  td:first-child {
+    position: sticky;
+    left: 0;
+    box-shadow: 1px 0 #e5e5e5;
+    background: white;
+  }
+  th:first-child {
+    background: #f7f8fa;
+  }
+}
+.gate-config {
+  padding: 12px 0;
+  border-top: 1px solid #e4e8ef;
+}
+@media (min-width: 1080px) {
+  .business.gate-config {
+    grid-template-columns: 1.2fr 1.8fr 1fr 1.2fr 1fr;
+  }
+  .gate-config label:nth-child(3) {
+    order: -2;
+  }
+  .gate-config label:nth-child(4) {
+    order: -1;
+  }
+}
+@media (min-width: 761px) and (max-width: 1079px) {
+  .business.gate-config {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.gate-config input {
+  min-width: 0;
+}
