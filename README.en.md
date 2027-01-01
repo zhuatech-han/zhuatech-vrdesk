@@ -2,7 +2,7 @@
 
 # VRDesk · VR experience queues and station timers
 
-[ZhiHua Technology (Shanghai Rujing Zhihua Information Technology Co., Ltd.)](https://www.zhuatech.cn/) · v1.0.0 · Spring Boot, Vue 3 and MySQL 8.4
+[ZhiHua Technology (Shanghai Rujing Zhihua Information Technology Co., Ltd.)](https://www.zhuatech.cn/) · v1.1.0 · Spring Boot, Vue 3 and MySQL 8.4
 
 VRDesk manages four experience queues at one VR arcade or exhibition. Parties of one to eight visitors can switch experiences or dates before a call. If the destination is full, they keep their original ticket. Staff assign stations, time sessions and track cleaning and maintenance.
 
@@ -43,6 +43,14 @@ Compare parties, completed visits, station minutes and waiting times, then expor
 Assign staff to a role and experience.
 
 ![Assign staff to a role and experience.](docs/images/accounts.png)
+
+Search by name or account and filter by status. View or edit an employee without losing your place in the list.
+
+![Employee details](docs/images/staff-detail.png)
+
+![Edit employee](docs/images/staff-edit.png)
+
+<img src="docs/images/staff-phone.png" width="224" alt="Staff list"> <img src="docs/images/staff-view.png" width="224" alt="Details"> <img src="docs/images/staff-form.png" width="224" alt="Edit">
 
 Grant calling, pausing, export or audit access.
 
@@ -94,6 +102,7 @@ npx playwright install chromium
 WEB_PORT=14832 node scripts/init-env.js .env.qa
 docker compose -p vrdeskqa --env-file .env.qa up -d --build --wait --wait-timeout 180
 CHANNEL=chromium QUEUE_TEST_ENV=.env.qa npm run test:enterprise
+CHANNEL=chromium QUEUE_TEST_ENV=.env.qa node test/console.js
 docker compose -p vrdeskqa --env-file .env.qa stop
 ```
 

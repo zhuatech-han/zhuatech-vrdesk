@@ -180,6 +180,81 @@ class Accounts {
         menus);
   }
 
+  /** 先鉴权，再按资源白名单查询。字段名和排序方向均由服务器决定。 https://www.zhuatech.cn/ 商业授权微信 zhuatech / zhuatech2 */
+  @Transactional(noRollbackFor = ResponseStatusException.class)
+  @GetMapping("/directory/page")
+  Map<String, Object> directoryPage(
+      HttpSession s,
+      @RequestParam String kind,
+      @RequestParam(defaultValue = "1") int page,
+      @RequestParam(defaultValue = "") String keyword,
+      @RequestParam(defaultValue = "") String status,
+      @RequestParam(defaultValue = "") String sort,
+      @RequestParam(defaultValue = "false") boolean desc) {
+    require(s, kind.equals("audit") ? "audit" : "accounts");
+    check(page >= 1 && keyword.length() <= 100);
+    String query =
+        switch (kind) {
+          case "accounts" ->
+              "select a.login,a.display_name as title,a.org_id as org,a.role_id as role,a.desk,a.enabled,o.title as department,r.title as job from q_account a join q_org o on o.id=a.org_id join q_role r on r.id=a.role_id";
+          case "roles" -> "select id,title,grants_csv from q_role";
+          case "orgs" -> "select id,title from q_org";
+          case "menus" -> "select code,title,ordinal,visible from q_menu";
+          case "audit" -> "select id,event_ms,actor,action_name,subject,result from q_audit";
+          default -> throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+        };
+    List<String> fields =
+        switch (kind) {
+          case "accounts" -> List.of("login", "title", "department", "job", "desk", "enabled");
+          case "roles" -> List.of("id", "title", "grants_csv");
+          case "menus" -> List.of("code", "title", "ordinal", "visible");
+          case "audit" -> List.of("id", "event_ms", "actor", "action_name", "subject", "result");
+          default -> List.of("id", "title");
+        };
+    String source = " from (" + query + ") entries_view where 1=1";
+    List<Object> args = new ArrayList<>();
+    if (!keyword.isBlank()) {
+      source += " and locate(lower(?),lower(concat_ws(' '," + String.join(",", fields) + ")))>0";
+      args.add(keyword.trim());
+    }
+    if (!status.isBlank()) {
+      check((kind.equals("accounts") || kind.equals("menus")) && Set.of("0", "1").contains(status));
+      source += kind.equals("accounts") ? " and enabled=?" : " and visible=?";
+      args.add(Integer.valueOf(status));
+    }
+    long total =
+        Objects.requireNonNull(
+            db.queryForObject("select count(*)" + source, Long.class, args.toArray()));
+    long current = Math.min(page, Math.max(1, (total + 9) / 10));
+    String order =
+        switch (kind) {
+          case "audit" -> "id desc";
+          case "menus" -> "ordinal,code";
+          default -> fields.getFirst();
+        };
+    if (!sort.isBlank()) {
+      String column =
+          fields.stream()
+              .filter(sort::equals)
+              .findFirst()
+              .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST));
+      order = column + (desc ? " desc," : " asc,") + order;
+    }
+    args.add((current - 1) * 10);
+    Map<String, Object> result = new HashMap<>();
+    result.put(
+        "rows",
+        db.queryForList(
+            "select *" + source + " order by " + order + " limit 10 offset ?", args.toArray()));
+    result.put("page", current);
+    result.put("total", total);
+    if (kind.equals("accounts")) {
+      result.put("orgs", db.queryForList("select id,title from q_org order by id"));
+      result.put("roles", db.queryForList("select id,title from q_role order by id"));
+    }
+    return result;
+  }
+
   /** 返回员工、部门、角色和菜单，不返回密码摘要。 https://www.zhuatech.cn/ 商业授权微信 zhuatech / zhuatech2 */
   @GetMapping("/directory")
   Map<String, Object> directory(HttpSession s) {

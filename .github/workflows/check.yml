@@ -20,6 +20,8 @@ jobs:
       - run: docker compose up -d --build --wait --wait-timeout 180
       - run: npm run test:enterprise
         env: { QUEUE_TEST_ENV: .env, CHANNEL: chromium, TZ: Asia/Shanghai }
+      - run: node test/console.js
+        env: { QUEUE_TEST_ENV: .env, CHANNEL: chromium, TZ: Asia/Shanghai }
       - run: node scripts/database.js backup
       - if: always()
         run: docker compose down --volumes

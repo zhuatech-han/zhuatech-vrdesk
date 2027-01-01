@@ -52,7 +52,7 @@ body {
   color: inherit;
   border: 1px solid #c8cdd4;
   background: white;
-  border-radius: 2px;
+  border-radius: 0;
   min-height: 34px;
   padding: 5px 14px;
 }
@@ -118,7 +118,7 @@ body {
 .rd .rd-brand {
   font-size: 18px;
   font-weight: 600;
-  color: #006bc3;
+  color: #0064c8;
   gap: 8px;
 }
 .rd-brand img {
@@ -547,7 +547,7 @@ body {
 .rd .board p {
   font-size: 14px;
 }
-@media (max-width: 670px) {
+@media (max-width: 720px) {
   .rd header {
     padding: 10px 14px;
     gap: 8px;
@@ -650,7 +650,7 @@ body {
       border-color 0.12s;
   }
 }
-@media (max-width: 670px) {
+@media (max-width: 720px) {
   .rd .choices,
   .rd .filters {
     display: grid;
@@ -764,7 +764,7 @@ body {
   font-size: 30px;
   font-variant-numeric: tabular-nums;
 }
-@media (max-width: 670px) {
+@media (max-width: 720px) {
   .rd .stations {
     gap: 6px;
   }
@@ -779,5 +779,181 @@ body {
   }
   .rd .slot-detail:empty {
     display: none;
+  }
+}
+
+.rd:has(.staff) {
+  font:
+    12px/1.5 Arial,
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  color: #333;
+  padding-top: 50px;
+}
+.rd:has(.staff) header {
+  position: fixed;
+  inset: 0 0 auto;
+  background: #fff;
+  height: 50px;
+  min-height: 50px;
+  z-index: 30;
+  padding: 0 20px;
+  gap: 20px;
+  border-bottom: 1px solid #dedede;
+  flex-wrap: nowrap;
+}
+.rd:has(.staff) .rd-brand {
+  color: #0064c8;
+  white-space: nowrap;
+}
+.rd:has(.staff) header > span {
+  display: block;
+  white-space: nowrap;
+}
+.rd:has(.staff) nav {
+  gap: 16px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+.rd .staff {
+  padding: 16px 20px 20px;
+}
+.rd .staff h1 {
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 500;
+}
+.rd .staff h2 {
+  font-size: 16px;
+  font-weight: 500;
+}
+.rd .staff :is(button, select, input:not([type="checkbox"], [type="radio"])) {
+  height: 32px;
+  min-height: 32px;
+  border-radius: 0;
+  padding-block: 0;
+  font-size: 12px;
+}
+.rd .staff .primary {
+  background: #0070cc;
+  border-color: #0070cc;
+}
+.rd .staff .scroll {
+  max-height: 595px;
+}
+.rd .staff :is(th, td) {
+  font-size: 12px;
+  line-height: 18px;
+  padding: 8px 12px;
+  border-bottom-color: #e5e5e5;
+}
+.rd .staff th {
+  position: sticky;
+  top: 0;
+  background: #fafafa;
+  color: #555;
+}
+.rd .choices :is(.open, .paused) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #333;
+  font-size: 12px;
+  line-height: 20px;
+}
+.rd .choices :is(.open, .paused)::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: #28a745;
+  border-radius: 50%;
+}
+.rd .choices .paused::before {
+  background: #e6a23c;
+}
+.rd .sign {
+  max-width: 448px;
+  padding: 32px;
+  border: 1px solid #e5e5e5;
+  background: white;
+}
+.rd .sign h1 {
+  font-size: 20px;
+}
+@media (max-width: 720px) {
+  .rd:has(.staff) header {
+    padding: 0 8px;
+    gap: 8px;
+  }
+  .rd:has(.staff) .rd-brand {
+    font-size: 14px;
+  }
+  .rd:has(.staff) .rd-brand img {
+    display: none;
+  }
+  .rd:has(.staff) nav {
+    font-size: 12px;
+    gap: 8px;
+  }
+  .rd:has(.staff) nav button {
+    padding: 0 4px;
+  }
+  .rd .staff {
+    padding-inline: 12px;
+  }
+  .rd .staff h1 {
+    font-size: 16px;
+  }
+  .rd .staff .scroll {
+    max-height: none;
+  }
+  .rd .staff .scroll td {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    border: 0;
+    padding: 2px 0;
+  }
+  .rd .staff .group button {
+    min-height: 40px;
+  }
+}
+@media (max-width: 420px) {
+  .rd:has(.staff) header > span {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .rd .staff .scroll :is(table, tbody) {
+    display: block;
+  }
+  .rd .staff .scroll thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .rd .staff .scroll tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
+    border-top: 1px solid #e5e5e5;
+    padding: 12px 0;
+  }
+  .rd .staff .scroll td:last-child {
+    grid-row: 1;
+    grid-column: 2;
+    text-align: right;
+  }
+  .rd .staff .scroll td:not(:first-child, :last-child) {
+    grid-column: 1/-1;
+  }
+  .rd .staff .scroll td:not(:first-child, :last-child)::before {
+    content: attr(data-label);
+    color: #666;
+    display: inline-block;
+    width: 88px;
   }
 }

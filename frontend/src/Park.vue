@@ -685,13 +685,13 @@ onUnmounted(() => {
             </thead>
             <tbody>
               <tr v-for="t in waiting" :key="t.id">
-                <td>
+                <td data-label="号码">
                   <b>{{ t.code }}</b>
                 </td>
-                <td>{{ t.size }} 人</td>
-                <td>{{ t.day.slice(5) }}</td>
-                <td>{{ time(t.at) }}</td>
-                <td>
+                <td data-label="同行人数">{{ t.size }} 人</td>
+                <td data-label="体验日期">{{ t.day.slice(5) }}</td>
+                <td data-label="取号时间">{{ time(t.at) }}</td>
+                <td data-label="顺序">
                   {{
                     t.day !== today
                       ? "预约"
